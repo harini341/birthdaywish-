@@ -3,27 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Birthday Verse · Wishes Portfolio</title>
-  <!-- Google Font & Font Awesome 6 (free) -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <title>Birthday Verse · Shared Wishes Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- canvas confetti (celebratory bursts) -->
+  <!-- canvas-confetti CDN (correct global: confetti) -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Inter', sans-serif;
       background: linear-gradient(145deg, #fff9f0 0%, #ffe6d5 100%);
       color: #2d2a24;
       scroll-behavior: smooth;
     }
-
-    /* animated subtle confetti bg effect */
     .birthday-bg {
       position: fixed;
       inset: 0;
@@ -33,19 +25,15 @@
       background-size: 32px 32px;
       animation: floatDots 28s linear infinite;
     }
-
     @keyframes floatDots {
       0% { background-position: 0 0; }
       100% { background-position: 80px 80px; }
     }
-
     .container {
       max-width: 1300px;
       margin: 0 auto;
       padding: 2rem 1.5rem 3rem;
     }
-
-    /* Hero & portfolio header */
     .hero {
       background: rgba(255, 248, 235, 0.8);
       backdrop-filter: blur(3px);
@@ -53,22 +41,11 @@
       padding: 2rem 2rem 1.8rem;
       margin-bottom: 2.8rem;
       text-align: center;
-      box-shadow: 0 25px 40px -18px rgba(0,0,0,0.2), inset 0 1px 1px rgba(255,255,255,0.8);
+      box-shadow: 0 25px 40px -18px rgba(0,0,0,0.2);
       border: 1px solid rgba(255,215,170,0.5);
-      transition: all 0.2s;
     }
-
-    .birthday-icon {
-      font-size: 3.8rem;
-      filter: drop-shadow(2px 6px 12px rgba(0,0,0,0.1));
-      animation: bounceSoft 2s infinite;
-    }
-
-    @keyframes bounceSoft {
-      0%,100%{ transform: translateY(0); }
-      50%{ transform: translateY(-6px); }
-    }
-
+    .birthday-icon { font-size: 3.8rem; animation: bounceSoft 2s infinite; }
+    @keyframes bounceSoft { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-6px); } }
     .hero h1 {
       font-size: 2.8rem;
       font-weight: 800;
@@ -76,73 +53,52 @@
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
-      letter-spacing: -0.5px;
-      margin: 0.5rem 0 0.25rem;
+      margin: 0.5rem 0;
     }
-
     .hero-tagline {
       font-size: 1.15rem;
       color: #c26e3c;
-      font-weight: 500;
       background: #ffeeddcc;
       display: inline-block;
       padding: 0.3rem 1.2rem;
       border-radius: 40px;
-      backdrop-filter: blur(2px);
-      margin-top: 0.8rem;
     }
-
-    /* "portfolio" vibe - mini gallery / moments */
     .portfolio-moments {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 1.2rem;
       margin-top: 1.8rem;
-      margin-bottom: 0.5rem;
     }
-
     .moment-card {
-      background: white;
+      background: #ffffffcc;
+      backdrop-filter: blur(4px);
       border-radius: 2rem;
-      padding: 0.4rem 1rem 0.4rem 0.9rem;
+      padding: 0.4rem 1rem;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-size: 0.9rem;
       font-weight: 500;
-      box-shadow: 0 6px 12px -8px rgba(0,0,0,0.1);
-      transition: all 0.2s ease;
-      background: #ffffffcc;
-      backdrop-filter: blur(4px);
     }
-
-    .moment-card i {
-      font-size: 1.2rem;
-      color: #f4a261;
-    }
-
-    /* main two column layout? we use single column for wishes focus */
+    .moment-card i { color: #f4a261; }
     .wishes-section {
       background: rgba(255, 255, 250, 0.85);
-      border-radius: 2rem;
       backdrop-filter: blur(2px);
+      border-radius: 2rem;
       padding: 1.8rem 2rem;
-      box-shadow: 0 20px 35px -15px rgba(0,0,0,0.1);
       border: 1px solid #ffddb0;
     }
-
     .section-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
       margin-bottom: 1.6rem;
-      gap: 12px;
       border-bottom: 2px dashed #ffe0bf;
       padding-bottom: 0.8rem;
+      gap: 12px;
     }
-
     .section-header h2 {
       font-size: 1.9rem;
       font-weight: 700;
@@ -150,7 +106,6 @@
       align-items: center;
       gap: 12px;
     }
-
     .wish-counter {
       background: #f7d9b5;
       padding: 0.2rem 0.8rem;
@@ -159,58 +114,31 @@
       font-weight: 600;
       color: #a3511b;
     }
-
-    /* sort buttons (like YouTube filters) */
-    .sort-buttons {
-      display: flex;
-      gap: 12px;
-    }
+    .sort-buttons { display: flex; gap: 12px; }
     .sort-btn {
-      background: transparent;
+      background: #f7ede2;
       border: none;
       font-weight: 600;
       font-size: 0.85rem;
       padding: 6px 14px;
       border-radius: 40px;
       cursor: pointer;
-      transition: 0.2s;
-      background: #f7ede2;
       color: #9b5a2e;
-      font-family: inherit;
     }
-    .sort-btn.active {
-      background: #f4a261;
-      color: white;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-    .sort-btn i {
-      margin-right: 6px;
-    }
-
-    /* add wish form */
+    .sort-btn.active { background: #f4a261; color: white; }
     .add-wish {
       background: #fff9f2;
       border-radius: 2rem;
       padding: 1.3rem 1.5rem;
       margin-bottom: 2.2rem;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.03);
       border: 1px solid #ffefdb;
     }
-    .form-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-bottom: 15px;
-    }
-    .input-group {
-      flex: 1;
-      min-width: 180px;
-    }
+    .form-row { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; }
+    .input-group { flex: 1; min-width: 180px; }
     .input-group label {
       font-weight: 600;
       font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
       color: #b97f4b;
       display: block;
       margin-bottom: 5px;
@@ -223,144 +151,71 @@
       background: white;
       font-family: inherit;
       font-size: 0.9rem;
-      transition: 0.2s;
       outline: none;
     }
-    .input-group input:focus, .input-group textarea:focus {
-      border-color: #f4a261;
-      box-shadow: 0 0 0 2px #f4a26140;
-    }
-    textarea {
-      resize: vertical;
-      min-height: 75px;
-    }
+    .input-group input:focus, .input-group textarea:focus { border-color: #f4a261; box-shadow: 0 0 0 2px #f4a26140; }
+    textarea { resize: vertical; min-height: 75px; }
     .submit-btn {
       background: linear-gradient(105deg, #ffb347, #ff8c42);
       border: none;
       padding: 0 28px;
       border-radius: 3rem;
       font-weight: 700;
-      font-size: 1rem;
       color: white;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      transition: 0.2s;
-      box-shadow: 0 5px 12px rgba(241, 147, 54, 0.3);
       height: 50px;
       margin-top: 26px;
       font-family: inherit;
     }
-    .submit-btn:hover {
-      transform: scale(1.02);
-      background: linear-gradient(105deg, #ff9f3d, #ff7722);
-      box-shadow: 0 8px 18px rgba(241, 114, 0, 0.3);
-    }
-
-    /* YouTube style comments list */
-    .comments-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.3rem;
-    }
+    .comments-list { display: flex; flex-direction: column; gap: 1.3rem; }
     .comment-card {
       background: white;
       border-radius: 1.8rem;
-      padding: 1rem 1.2rem 1rem 1rem;
-      transition: all 0.2s;
+      padding: 1rem 1.2rem;
       border: 1px solid #ffe2c4;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
       display: flex;
       gap: 14px;
       align-items: flex-start;
     }
     .comment-avatar {
-      flex-shrink: 0;
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: #f7d0a8;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: bold;
       font-size: 1.2rem;
       text-transform: uppercase;
-      color: #5c3a21;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      flex-shrink: 0;
     }
-    .comment-content {
-      flex: 1;
-    }
+    .comment-content { flex: 1; }
     .comment-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
       gap: 12px;
       margin-bottom: 5px;
+      align-items: baseline;
     }
-    .comment-name {
-      font-weight: 700;
-      font-size: 1rem;
-      color: #2c2a24;
-    }
-    .comment-date {
-      font-size: 0.7rem;
-      color: #a18262;
-      letter-spacing: 0.2px;
-    }
-    .comment-text {
-      font-size: 0.94rem;
-      line-height: 1.45;
-      color: #2b241c;
-      margin: 8px 0 10px;
-      word-break: break-word;
-    }
-    .comment-actions {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-    }
-    .like-btn {
+    .comment-name { font-weight: 700; font-size: 1rem; }
+    .comment-date { font-size: 0.7rem; color: #a18262; }
+    .comment-text { font-size: 0.94rem; line-height: 1.45; margin: 8px 0 10px; word-break: break-word; }
+    .comment-actions { display: flex; gap: 18px; }
+    .like-btn, .delete-btn {
       background: none;
       border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       font-size: 0.8rem;
-      font-weight: 500;
       cursor: pointer;
-      color: #a77448;
-      transition: 0.15s;
-      font-family: inherit;
       padding: 4px 8px;
       border-radius: 30px;
     }
-    .like-btn i {
-      font-size: 0.9rem;
-    }
-    .like-btn:hover {
-      background: #fdedd8;
-      color: #e6672e;
-    }
-    .delete-btn {
-      background: none;
-      border: none;
-      color: #c1a27f;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: 0.1s;
-      padding: 4px 6px;
-      border-radius: 30px;
-    }
-    .delete-btn:hover {
-      color: #e25544;
-      background: #ffe7e0;
-    }
-    .like-count {
-      font-weight: 600;
-    }
+    .like-btn { color: #a77448; display: inline-flex; gap: 6px; align-items: center; }
+    .like-btn:hover { background: #fdedd8; color: #e6672e; }
+    .delete-btn { color: #c1a27f; }
+    .delete-btn:hover { color: #e25544; background: #ffe7e0; }
     .empty-message {
       text-align: center;
       padding: 3rem;
@@ -369,7 +224,6 @@
       color: #be8a5a;
       font-style: italic;
     }
-
     footer {
       margin-top: 3rem;
       text-align: center;
@@ -380,38 +234,39 @@
       .container { padding: 1rem; }
       .hero h1 { font-size: 2rem; }
       .section-header { flex-direction: column; align-items: flex-start; }
-      .comment-card { flex-direction: row; }
     }
   </style>
 </head>
 <body>
 <div class="birthday-bg"></div>
 <div class="container">
-  <!-- hero + birthday portfolio intro -->
   <div class="hero">
     <div class="birthday-icon">🎂🎈</div>
     <h1>✨ Birthday Wishes Portfolio ✨</h1>
-    <div class="hero-tagline">
-      <i class="fas fa-comment-dots"></i> Drop your warmest wish!
+    <div class="hero-tagline"><i class="fas fa-globe"></i> Shared memory wall — every wish stays forever</div>
+    <div class="portfolio-moments">
+      <div class="moment-card"><i class="fas fa-camera-retro"></i> <span>Memories reel</span></div>
+      <div class="moment-card"><i class="fas fa-music"></i> <span>Bday playlist</span></div>
+      <div class="moment-card"><i class="fas fa-heart"></i> <span>Family & friends</span></div>
+      <div class="moment-card"><i class="fas fa-gift"></i> <span>Wishes wall</span></div>
     </div>
-    <p style="margin-top: 1.2rem; font-size: 0.9rem; max-width: 600px; margin-inline: auto; opacity: 0.75;">My birthday diary — every comment becomes a cherished memory ❤️</p>
+    <p style="margin-top: 1.2rem; font-size: 0.9rem; max-width: 600px; margin-inline: auto; opacity: 0.75;">Write a wish — it will appear for everyone, on every phone ❤️</p>
   </div>
 
   <div class="wishes-section">
     <div class="section-header">
-      <h2> friends & family wishes <span class="wish-counter" id="wishCounter">0</span></h2>
+      <h2><i class="fab fa-youtube" style="color:#ff4b2b;"></i> friends & family wishes <span class="wish-counter" id="wishCounter">0</span></h2>
       <div class="sort-buttons">
         <button class="sort-btn active" id="sortNewestBtn"><i class="far fa-clock"></i> Newest first</button>
         <button class="sort-btn" id="sortLikedBtn"><i class="fas fa-fire"></i> Most liked</button>
       </div>
     </div>
 
-    <!-- Add wish form (YouTube style comment box) -->
     <div class="add-wish">
       <div class="form-row">
         <div class="input-group">
           <label><i class="fas fa-user-pen"></i> Your name</label>
-          <input type="text" id="wisherName" placeholder="e.g., Best Friend, Uncle, Mom..." autocomplete="off">
+          <input type="text" id="wisherName" placeholder="e.g., Best Friend, Uncle, Mom...">
         </div>
         <div class="input-group">
           <label><i class="fas fa-balloon"></i> Your birthday wish</label>
@@ -423,59 +278,23 @@
       </div>
     </div>
 
-    <!-- comments container -- YouTube style thread -->
     <div id="commentsContainer" class="comments-list">
-      <!-- dynamic comments will appear here -->
+      <div class="empty-message"><i class="fas fa-spinner fa-pulse"></i> Loading wishes...</div>
     </div>
   </div>
-  <footer>
-    <i class="fas fa-birthday-cake"></i> every wish makes my day brighter — thanks for celebrating with me!
-  </footer>
+  <footer><i class="fas fa-birthday-cake"></i> every wish is saved forever — share the link with everyone!</footer>
 </div>
 
 <script>
-  // --- Data Model ---
-  let commentsArray = [];
+  // ✅ YOUR CORRECT GOOGLE SCRIPT WEB APP URL
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzC9mNwgrhELy1r2errdUkM7IrEXb_OrA_TJvgi2yElcVuOGGugDg4lk2Y9a2S_ocgcUA/exec";
+
   let currentSort = "newest";
+  let globalWishes = [];
 
   function getAvatarColor(name) {
     let hue = (name.charCodeAt(0) || 65) % 360;
     return `hsl(${hue}, 70%, 75%)`;
-  }
-
-  const STORAGE_KEY = "birthday_wishes_portfolio";
-
-  function loadComments() {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      try {
-        commentsArray = JSON.parse(stored);
-        commentsArray = commentsArray.map(c => ({
-          ...c,
-          likes: typeof c.likes === 'number' ? c.likes : 0,
-          timestampISO: c.timestampISO || new Date().toISOString(),
-          id: c.id || Date.now() + Math.random()
-        }));
-      } catch(e) {
-        commentsArray = [];
-      }
-    } else {
-      commentsArray = [];
-    }
-    updateCounterAndRender();
-  }
-
-  function saveCommentsToLocal() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(commentsArray));
-  }
-
-  function getSortedComments() {
-    const copy = [...commentsArray];
-    if (currentSort === "newest") {
-      return copy.sort((a,b) => new Date(b.timestampISO) - new Date(a.timestampISO));
-    } else {
-      return copy.sort((a,b) => b.likes - a.likes);
-    }
   }
 
   function formatDate(isoString) {
@@ -489,22 +308,104 @@
     return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
   }
 
+  async function fetchWishes() {
+    try {
+      const response = await fetch(SCRIPT_URL);
+      const wishes = await response.json();
+      globalWishes = wishes;
+      renderComments();
+    } catch (err) {
+      console.error(err);
+      document.getElementById('commentsContainer').innerHTML = `<div class="empty-message"><i class="fas fa-exclamation-triangle"></i> Failed to load wishes. Check your script URL.</div>`;
+    }
+  }
+
+  async function addNewWish(name, message) {
+    const trimmedName = name.trim();
+    const trimmedMsg = message.trim();
+    if (!trimmedName) { alert("Please enter your name :)"); return false; }
+    if (!trimmedMsg) { alert("Wish cannot be empty!"); return false; }
+    if (trimmedMsg.length > 500) { alert("Wish too long (max 500 characters)"); return false; }
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: trimmedName, text: trimmedMsg })
+      });
+      document.getElementById('wisherName').value = "";
+      document.getElementById('wishMessage').value = "";
+      // Fixed: use 'confetti' (global from canvas-confetti CDN)
+      if (typeof confetti !== 'undefined') {
+        confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
+      }
+      setTimeout(fetchWishes, 500);
+      return true;
+    } catch (err) {
+      alert("Error adding wish: " + err.message);
+      return false;
+    }
+  }
+
+  async function likeWish(wishId) {
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "like", id: wishId })
+      });
+      if (typeof confetti !== 'undefined') {
+        confetti({ particleCount: 6, spread: 32, origin: { y: 0.7 } });
+      }
+      setTimeout(fetchWishes, 200);
+    } catch (err) {
+      console.error("Like failed", err);
+    }
+  }
+
+  async function deleteWish(wishId) {
+    if (!confirm("Remove this birthday wish?")) return;
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "delete", id: wishId })
+      });
+      setTimeout(fetchWishes, 200);
+    } catch (err) {
+      alert("Could not delete: " + err.message);
+    }
+  }
+
   function renderComments() {
     const container = document.getElementById('commentsContainer');
     if (!container) return;
-    const sorted = getSortedComments();
+
+    let sorted = [...globalWishes];
+    if (currentSort === "newest") {
+      sorted.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    } else {
+      sorted.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+    }
+
     if (sorted.length === 0) {
       container.innerHTML = `<div class="empty-message"><i class="fas fa-comment-slash"></i> No wishes yet... be the first to write a sweet wish 🎈</div>`;
+      document.getElementById('wishCounter').innerText = "0";
       return;
     }
+
+    document.getElementById('wishCounter').innerText = sorted.length;
     container.innerHTML = "";
-    sorted.forEach(comment => {
+    sorted.forEach(wish => {
       const commentDiv = document.createElement('div');
       commentDiv.className = 'comment-card';
-      const initial = comment.name.trim().charAt(0).toUpperCase() || "🎂";
+      const initial = (wish.name || "?").charAt(0).toUpperCase();
       const avatarDiv = document.createElement('div');
       avatarDiv.className = 'comment-avatar';
-      avatarDiv.style.backgroundColor = getAvatarColor(comment.name);
+      avatarDiv.style.backgroundColor = getAvatarColor(wish.name || "friend");
       avatarDiv.textContent = initial;
       const contentDiv = document.createElement('div');
       contentDiv.className = 'comment-content';
@@ -512,42 +413,25 @@
       headerDiv.className = 'comment-header';
       const nameSpan = document.createElement('span');
       nameSpan.className = 'comment-name';
-      nameSpan.textContent = comment.name;
+      nameSpan.textContent = wish.name;
       const dateSpan = document.createElement('span');
       dateSpan.className = 'comment-date';
-      dateSpan.textContent = formatDate(comment.timestampISO);
+      dateSpan.textContent = formatDate(wish.timestamp);
       headerDiv.appendChild(nameSpan);
       headerDiv.appendChild(dateSpan);
       const msgPara = document.createElement('div');
       msgPara.className = 'comment-text';
-      msgPara.textContent = comment.text;
+      msgPara.textContent = wish.text;
       const actionsDiv = document.createElement('div');
       actionsDiv.className = 'comment-actions';
       const likeBtn = document.createElement('button');
       likeBtn.className = 'like-btn';
-      likeBtn.innerHTML = `<i class="far fa-thumbs-up"></i> <span class="like-count">${comment.likes}</span>`;
-      likeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const targetComment = commentsArray.find(c => c.id === comment.id);
-        if (targetComment) {
-          targetComment.likes += 1;
-          canvasConfetti({ particleCount: 6, spread: 32, origin: { y: 0.7 }, startVelocity: 12, colors: ['#f4a261', '#e76f51'] });
-          saveCommentsToLocal();
-          renderComments();
-        }
-      });
+      likeBtn.innerHTML = `<i class="far fa-thumbs-up"></i> <span class="like-count">${wish.likes || 0}</span>`;
+      likeBtn.addEventListener('click', () => likeWish(wish.id));
       const delBtn = document.createElement('button');
       delBtn.className = 'delete-btn';
       delBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
-      delBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (confirm("Remove this birthday wish?")) {
-          commentsArray = commentsArray.filter(c => c.id !== comment.id);
-          saveCommentsToLocal();
-          renderComments();
-          updateCounterAndRender();
-        }
-      });
+      delBtn.addEventListener('click', () => deleteWish(wish.id));
       actionsDiv.appendChild(likeBtn);
       actionsDiv.appendChild(delBtn);
       contentDiv.appendChild(headerDiv);
@@ -557,43 +441,6 @@
       commentDiv.appendChild(contentDiv);
       container.appendChild(commentDiv);
     });
-  }
-
-  function updateCounterAndRender() {
-    const counterSpan = document.getElementById('wishCounter');
-    if (counterSpan) counterSpan.innerText = commentsArray.length;
-    renderComments();
-  }
-
-  function addNewWish(name, message) {
-    const trimmedName = name.trim();
-    const trimmedMsg = message.trim();
-    if (!trimmedName) {
-      alert("Please enter your name :)");
-      return false;
-    }
-    if (!trimmedMsg) {
-      alert("Wish cannot be empty! Write something sweet 🎂");
-      return false;
-    }
-    if (trimmedMsg.length > 500) {
-      alert("Wish too long (max 500 characters)");
-      return false;
-    }
-    const newComment = {
-      id: Date.now() + Math.random() * 10000,
-      name: trimmedName,
-      text: trimmedMsg,
-      timestampISO: new Date().toISOString(),
-      likes: 0,
-    };
-    commentsArray.push(newComment);
-    saveCommentsToLocal();
-    document.getElementById('wisherName').value = "";
-    document.getElementById('wishMessage').value = "";
-    canvasConfetti({ particleCount: 120, spread: 70, origin: { y: 0.6 }, startVelocity: 18, colors: ['#ffb347','#fe6f5e','#ffd966'] });
-    updateCounterAndRender();
-    return true;
   }
 
   function setSort(type) {
@@ -611,17 +458,18 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    loadComments();
-    const submitBtn = document.getElementById('submitWishBtn');
-    const nameInput = document.getElementById('wisherName');
-    const msgInput = document.getElementById('wishMessage');
-    submitBtn.addEventListener('click', () => {
-      addNewWish(nameInput.value, msgInput.value);
+    fetchWishes();
+    document.getElementById('submitWishBtn').addEventListener('click', () => {
+      const name = document.getElementById('wisherName').value;
+      const msg = document.getElementById('wishMessage').value;
+      addNewWish(name, msg);
     });
-    msgInput.addEventListener('keydown', (e) => {
+    document.getElementById('wishMessage').addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
-        addNewWish(nameInput.value, msgInput.value);
+        const name = document.getElementById('wisherName').value;
+        const msg = document.getElementById('wishMessage').value;
+        addNewWish(name, msg);
       }
     });
     document.getElementById('sortNewestBtn').addEventListener('click', () => setSort('newest'));
